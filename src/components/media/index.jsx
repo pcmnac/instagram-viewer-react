@@ -1,14 +1,15 @@
 import MediaItem from '../media-item';
 import './styles.sass';
 
-function Media({
-  media,
-}) {
+export default function Media({ media }) {
+  if (media.length === 0) return <p>No media found.</p>;
   return (
-    <div className="media">
-      {media.map((item) => (<MediaItem key={item.id} {...item} />))}
-    </div>
+    <ul className="media" aria-label="Recent media">
+      {media.map((item) => (
+        <li key={item.id}>
+          <MediaItem {...item} />
+        </li>
+      ))}
+    </ul>
   );
 }
-
-export default Media;

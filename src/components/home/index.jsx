@@ -1,24 +1,29 @@
-import { useState } from "react";
-import { getInstagramData } from "../../service/api";
-import InputBar from "../input-bar";
-import Media from "../media";
-import Profile from "../profile";
+import { useRef, useState } from 'react';
+import { getInstagramData } from '../../service/api';
+import InputBar from '../input-bar';
+import Media from '../media';
+import Profile from '../profile';
 import './styles.sass';
 
-function Home() {
+export default function Home() {
   const [result, setResult] = useState({});
-  const [message, setMessage] = useState();
+  const [status, setStatus] = useState({ loading: false, error: '' });
+  const controller = useRef(null);
 
   async function handleTokenChange(token) {
-    setMessage('Fetching...');
+    controller.current?.abort();
+    controller.current = new AbortController();
+    setStatus({ loading: true, error: '' });
     setResult({});
 
     try {
-      const igData = await getInstagramData(token);
-      setResult(igData);
-      setMessage('');
-    } catch (e) {
-      setMessage(e.message);
+      setResult(
+        await getInstagramData(token, { signal: controller.current.signal }),
+      );
+      setStatus({ loading: false, error: '' });
+    } catch (error) {
+      if (error.name === 'AbortError') return;
+      setStatus({ loading: false, error: error.message });
     }
   }
 
@@ -26,12 +31,14 @@ function Home() {
 
   return (
     <div className="home">
-      <InputBar onTokenChange={handleTokenChange} />
-      {message && <h2>{message}</h2>}
+      <h1 className="sr-only">Instagram Viewer</h1>
+      <InputBar onTokenChange={handleTokenChange} disabled={status.loading} />
+      <div aria-live="polite">
+        {status.loading && <h2>Fetching...</h2>}
+        {status.error && <h2 role="alert">{status.error}</h2>}
+      </div>
       {profile && <Profile {...profile} />}
       {media && <Media media={media} />}
     </div>
   );
 }
-
-export default Home;
