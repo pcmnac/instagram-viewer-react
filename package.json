@@ -2,41 +2,52 @@
   "name": "instagram-viewer",
   "version": "0.1.0",
   "private": true,
-  "dependencies": {
-    "@testing-library/jest-dom": "^5.11.10",
-    "@testing-library/react": "^11.2.6",
-    "@testing-library/user-event": "^12.8.3",
-    "axios": "^0.21.1",
-    "moment": "^2.29.1",
-    "node-sass": "^5.0.0",
-    "react": "^17.0.2",
-    "react-dom": "^17.0.2",
-    "react-scripts": "4.0.3",
-    "web-vitals": "^1.1.1"
+  "description": "React sample app that shows the profile and recent media of an Instagram account, read through instagram-api-nodejs",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
   },
+  "packageManager": "npm@11.20.0",
   "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "start": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "check": "npm run lint && npm run format:check && npm run test && npm run build"
   },
-  "eslintConfig": {
-    "extends": [
-      "react-app",
-      "react-app/jest"
-    ]
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pcmnac/instagram-viewer-react.git"
   },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
+  "author": "Paulo Coutinho <pcmnac@gmail.com>",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/pcmnac/instagram-viewer-react/issues"
   },
-  "proxy": "http://localhost:5000"
+  "homepage": "https://github.com/pcmnac/instagram-viewer-react#readme",
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.5",
+    "@testing-library/jest-dom": "8.0.0",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.14",
+    "@vitejs/plugin-react": "6.3.1",
+    "eslint": "9.39.5",
+    "eslint-config-prettier": "10.1.9",
+    "eslint-plugin-jsx-a11y": "6.10.2",
+    "eslint-plugin-react": "7.37.5",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.15.0",
+    "jsdom": "31.0.1",
+    "prettier": "3.10.2",
+    "sass": "1.108.2",
+    "vite": "8.4.1",
+    "vitest": "5.1.2"
+  }
 }

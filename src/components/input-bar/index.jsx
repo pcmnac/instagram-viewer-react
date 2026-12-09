@@ -1,47 +1,32 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useState } from 'react';
 import './styles.sass';
 
-function InputBar({
-  onTokenChange,
-}) {
-
+export default function InputBar({ onTokenChange, disabled = false }) {
   const [token, setToken] = useState('');
-  const [lastToken, setLastToken] = useState();
-  const [newTokenPasted, setNewTokenPasted] = useState(false);
 
-  const handlePaste = useCallback((event) => {
-    const value = (event.clipboardData || window.clipboardData).getData('text');
-    setToken(value);
-    setNewTokenPasted(true);
+  function handleSubmit(event) {
     event.preventDefault();
-  }, []);
-
-  const triggerTokenChange = useCallback(() => {
-    if (token && token !== lastToken) {
-      onTokenChange(token);
-      setLastToken(token);
-    }
-  }, [token, lastToken, onTokenChange]);
-
-  useEffect(() => {
-    if (newTokenPasted) {
-      triggerTokenChange(token);
-      setNewTokenPasted(false);
-    }
-  }, [token, newTokenPasted, triggerTokenChange]);
-
+    const value = token.trim();
+    if (value) onTokenChange(value);
+  }
 
   return (
-    <div className="input-bar">
+    <form className="input-bar" onSubmit={handleSubmit}>
+      <label htmlFor="token" className="sr-only">
+        Instagram access token
+      </label>
       <input
+        id="token"
+        type="password"
+        autoComplete="off"
+        spellCheck={false}
         placeholder="Paste an Instagram token here..."
         value={token}
         onChange={({ target: { value } }) => setToken(value)}
-        onPaste={handlePaste}
       />
-      <button onClick={() => triggerTokenChange()}>Fetch</button>
-    </div>
+      <button type="submit" disabled={disabled || !token.trim()}>
+        Fetch
+      </button>
+    </form>
   );
 }
-
-export default InputBar;

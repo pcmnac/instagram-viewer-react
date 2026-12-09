@@ -1,7 +1,7 @@
-import moment from 'moment';
+import { timeAgo } from '../../service/time';
 import './styles.sass';
 
-function MediaItem({
+export default function MediaItem({
   caption = '',
   media_type: mediaType,
   media_url: mediaUrl,
@@ -10,15 +10,20 @@ function MediaItem({
   timestamp,
 }) {
   return (
-    <div className={`media-item type-${mediaType}`}>
+    <figure className={`media-item type-${mediaType}`}>
       <div className="container">
         <img src={thumbUrl || mediaUrl} alt={caption} />
-        <span className="caption">{caption.substr(0, 50)}{caption.length > 50 && '...'}</span>
+        <figcaption className="caption">
+          {caption.slice(0, 50)}
+          {caption.length > 50 && '...'}
+        </figcaption>
       </div>
-      <span className="date">{moment(timestamp).fromNow()}</span>
-      <a href={permalink} target='instagram'>view on Instagram</a>
-    </div>
+      <time className="date" dateTime={timestamp}>
+        {timeAgo(timestamp)}
+      </time>
+      <a href={permalink} target="_blank" rel="noopener noreferrer">
+        view on Instagram
+      </a>
+    </figure>
   );
 }
-
-export default MediaItem;
