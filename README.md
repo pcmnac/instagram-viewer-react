@@ -1,70 +1,65 @@
-# Getting Started with Create React App
+# instagram-viewer-react
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A small React app that shows the profile and the recent media of an Instagram account. You paste an access token, the app asks
+[instagram-api-nodejs](https://github.com/pcmnac/instagram-api-nodejs) for the data and renders a grid of the posts (with the
+caption on hover or focus, a video/carousel marker and a link to each post on Instagram).
 
-## Available Scripts
+> **Upstream status (checked December 2026).** The original version relied on the Instagram _Basic Display API_ (personal
+> accounts), which Meta shut down on December 4, 2024. The backend now uses the
+> [Instagram API with Instagram Login](https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login),
+> which only serves **Business and Creator** accounts. This app was not run against the real service during the 2026
+> modernization; its tests use mocked HTTP.
 
-In the project directory, you can run:
+## Requirements
 
-### `npm start`
+- Node.js >= 22 and npm
+- A running [instagram-api-nodejs](https://github.com/pcmnac/instagram-api-nodejs) and an Instagram user access token of a
+  Business or Creator account
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+## Run
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+```sh
+npm ci
+cp .env.example .env.local   # optional: VITE_API_URL, default http://localhost:5000
+npm start                    # Vite dev server on http://localhost:5173
+```
 
-### `npm test`
+The API only answers browsers from the origins in its `CORS_ORIGINS` (its default is `http://localhost:5173`, this app's dev
+port). Paste the token in the field and press **Fetch**. The token is only kept in memory and is sent to the API in an
+`Authorization: Bearer` header, never in the URL. Nothing secret is part of the bundle: only `VITE_*` variables, which are public.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Scripts
 
-### `npm run build`
+| Script                                    | What                                          |
+| ----------------------------------------- | --------------------------------------------- |
+| `npm start`                               | Vite dev server                               |
+| `npm run build` / `npm run preview`       | production build to `dist/` / serve it        |
+| `npm run lint`                            | ESLint 9 (flat config, react-hooks, jsx-a11y) |
+| `npm run format` / `npm run format:check` | Prettier                                      |
+| `npm test`                                | Vitest + Testing Library                      |
+| `npm run check`                           | lint + format check + tests + build (CI)      |
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Layout
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+- `src/service/api.js`: the only place that talks to the API (fetch, Authorization header, readable errors).
+- `src/service/time.js`: "3 days ago" with `Intl.RelativeTimeFormat` (replaces moment).
+- `src/components/`: `home` (state and loading/error), `input-bar` (labelled form), `profile`, `media` (a list) and `media-item`.
+- Migrated from Create React App to Vite and React 19; class-free hooks; axios, moment, node-sass and web-vitals were dropped.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Supply-chain protections
 
-### `npm run eject`
+- **No dependency install scripts.** `ignore-scripts=true` in `.npmrc`; nothing here needs one.
+- **Exact versions, no ranges.** `save-exact=true`; every `dependencies`/`devDependencies` entry is exact. The lockfile is committed and CI installs with `npm ci`.
+- **3-day quarantine.** `min-release-age=3` (days) in `.npmrc`: npm refuses versions published less than 3 days ago.
+- **Engines enforced.** `engine-strict=true` with `"engines": {"node": ">=22.0.0"}`; `packageManager` pins the npm version.
+- **GitHub Actions pinned by SHA** (`uses: owner/repo@<sha> # vX.Y.Z`), `contents: read` permissions, CodeQL and dependency review on pull requests.
+- **Dependabot** (`.github/dependabot.yml`) bumps everything weekly with a 3-day cooldown.
+- `npm audit` runs in CI and fails on high or critical advisories (`audit-level=high`).
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+## Security
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+See [SECURITY.md](./SECURITY.md).
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+## License
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+MIT, see [LICENSE](./LICENSE).
