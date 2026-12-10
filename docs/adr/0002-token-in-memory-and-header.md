@@ -5,7 +5,7 @@
 
 ## Context
 
-The app needs a user access token to read an account. A token in the bundle, in `localStorage` or in a URL would leak it. In the 2021 version the token travelled as a query parameter of the API call.
+The app needs a user access token to read an account. The backend used to accept the token as a `?token=` query parameter, which ends up in access logs.
 
 ## Decision
 
